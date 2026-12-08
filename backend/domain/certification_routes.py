@@ -36,4 +36,6 @@ def start_card(code: sheets.Code, _user=Depends(allow())):
         card = conn.execute("SELECT * FROM draw_start_cards WHERE draw_code=%s", (code,)).fetchone()
         if card is None:
             raise DomainError(404, "Start card has not been issued")
+        # A signed card is read back exactly as certified; its frozen
+        # conclusions never follow live comparison rows.
         return card

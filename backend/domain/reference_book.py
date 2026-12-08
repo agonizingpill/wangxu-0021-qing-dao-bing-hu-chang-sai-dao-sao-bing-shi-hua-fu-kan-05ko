@@ -27,6 +27,7 @@ def add(conn, data):
 
 
 def for_draw(conn, draw):
+    """One full page of this track/set cohort, used for validation only."""
     return conn.execute(
         "SELECT ref,speed_ms FROM clean_reference_throws WHERE sheet=%s AND stone_set=%s ORDER BY ref LIMIT 80",
         (draw["sheet"], draw["stone_set"]),
